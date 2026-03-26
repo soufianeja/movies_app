@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>
+			{% block title %}Welcome!
+			{% endblock %}
+		</title>
+		<link
+		rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text></svg>">
+		{# Run `composer require symfony/webpack-encore-bundle` to start using Symfony UX #}
+		{% block stylesheets %}
+			{{ encore_entry_link_tags('app') }}
+			<style>
+				:root {
+					--primary-color: #0d6efd;
+					--primary-hover: #0b5ed7;
+					--bg-color: #f8f9fa;
+					--text-dark: #212529;
+					--text-light: #6c757d;
+					--card-bg: #ffffff;
+					--border-color: #dee2e6;
+				}
+
+				body {
+					font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+					background-color: var(--bg-color);
+					color: var(--text-dark);
+					margin: 0;
+					padding-bottom: 50px;
+				}
+
+				.navbar {
+					background-color: #343a40;
+					padding: 0.5rem 1rem;
+					display: flex;
+					align-items: center;
+					gap: 20px;
+					box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+					margin-bottom: 30px;
+				}
+
+				.navbar-brand {
+					color: #fff;
+					font-size: 1.5rem;
+					font-weight: bold;
+					text-decoration: none;
+				}
+
+				.navbar-nav {
+					display: flex;
+					list-style: none;
+					gap: 15px;
+					margin: 0;
+					padding: 0;
+				}
+
+				.navbar-nav a {
+					color: rgba(255,255,255,0.8);
+					text-decoration: none;
+					font-weight: 500;
+					transition: color 0.2s;
+				}
+
+				.navbar-nav a:hover {
+					color: #fff;
+				}
+
+				.container {
+					max-width: 1200px;
+					margin: 0 auto;
+					padding: 0 20px;
+				}
+
+				h1 {
+					text-align: center;
+					color: #343a40;
+					margin-bottom: 30px;
+				}
+
+				table {
+					width: 100%;
+					border-collapse: collapse;
+					background-color: var(--card-bg);
+					box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+					border-radius: 8px;
+					overflow: hidden;
+					margin-top: 20px;
+				}
+
+				table thead {
+					background-color: #343a40;
+					color: #ffffff;
+				}
+
+				table th,
+				table td {
+					padding: 12px 15px;
+					text-align: center;
+					border-bottom: 1px solid var(--border-color);
+				}
+
+				table tbody tr:hover {
+					background-color: #f1f3f5;
+				}
+
+				a {
+					color: var(--primary-color);
+					text-decoration: none;
+				}
+
+				a:hover {
+					text-decoration: underline;
+				}
+
+				.btn {
+					display: inline-block;
+					padding: 8px 16px;
+					background-color: var(--primary-color);
+					color: white !important;
+					border: none;
+					border-radius: 4px;
+					cursor: pointer;
+					text-decoration: none !important;
+					font-size: 14px;
+					transition: background 0.2s;
+				}
+
+				.btn:hover {
+					background-color: var(--primary-hover);
+				}
+
+				.btn-secondary {
+					background-color: #6c757d;
+				}
+
+				.btn-secondary:hover {
+					background-color: #5c636a;
+				}
+
+				.btn-sm {
+					padding: 4px 8px;
+					font-size: 12px;
+				}
+
+				.toolbar {
+					display: flex;
+					flex-wrap: wrap;
+					gap: 15px;
+					justify-content: center;
+					background: var(--card-bg);
+					padding: 15px;
+					border-radius: 8px;
+					box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+					margin-bottom: 25px;
+				}
+
+				.toolbar form {
+					margin: 0;
+					display: flex;
+					align-items: center;
+					gap: 5px;
+				}
+
+				input[type="search"],
+				input[type="text"],
+				input[type="number"],
+				select {
+					padding: 8px 12px;
+					border: 1px solid #ced4da;
+					border-radius: 4px;
+					font-family: inherit;
+				}
+
+				form[name] {
+					max-width: 600px;
+					margin: 20px auto;
+					background: var(--card-bg);
+					padding: 30px;
+					border-radius: 8px;
+					box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+				}
+
+				form[name] label {
+					display: block;
+					margin-bottom: 8px;
+					font-weight: bold;
+				}
+
+				form[name] input, 
+				form[name] select, 
+				form[name] textarea {
+					width: 100%;
+					margin-bottom: 15px;
+				}
+			</style>
+		{% endblock %}
+
+		{% block javascripts %}
+			{{ encore_entry_script_tags('app') }}
+		{% endblock %}
+	</head>
+	<body>
+		<nav class="navbar">
+			<a href="{{ path('app_movie_index') }}" class="navbar-brand">MovieApp</a>
+			<ul class="navbar-nav">
+				<li><a href="{{ path('app_movie_index') }}">Movies</a></li>
+				<li><a href="{{ path('app_category_index') }}">Categories</a></li>
+				<li><a href="{{ path('app_movie_new') }}">Add Movie</a></li>
+			</ul>
+		</nav>
+		<div class="container">
+			{% block body %}{% endblock %}
+		</div>
+	</body>
+</html>
